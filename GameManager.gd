@@ -50,7 +50,7 @@ func start_day():
 	if current_day == 1:
 		_start_day()
 		# TODO: TileMap <> Room <> Coordinate API issues in NPCSpawner
-		# await _start_tutorial()
+		await _start_tutorial()
 	else:
 		_start_day()
 	

@@ -320,7 +320,7 @@ func start_browsing(shelf: Node):
 func start_leaving():
 	"""Navigate to the exit"""
 	current_state = State.LEAVING
-	var entrance = EstateMap.get_room("entrance_conservatory")
+	var entrance = EstateMap.get_room("entrance")
 	if entrance:
 		var exit_pos = get_room_center(entrance)
 		pathfinding.navigate_to_room_target(entrance.room_id, exit_pos, SPEED)
@@ -396,7 +396,7 @@ func _on_navigation_finished():
 			velocity = Vector2.ZERO
 		
 		State.LEAVING:
-			var entrance = EstateMap.get_room("entrance_conservatory")
+			var entrance = EstateMap.get_room("entrance")
 			if entrance:
 				var current_room = get_current_room()
 				if current_room and current_room.room_id == entrance.room_id:

@@ -158,7 +158,7 @@ func get_player_current_room() -> Room:
 			return room
 	
 	# Ultimate fallback: Return entrance room
-	return EstateMap.get_room("entrance_conservatory")
+	return EstateMap.get_room("entrance")
 
 # ============================================================================
 # ZONE CATEGORIZATION

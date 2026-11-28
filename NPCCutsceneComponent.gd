@@ -12,7 +12,7 @@ class_name NPCCutsceneComponent
 ## Movement can be specified in two ways:
 ##   1. Room-relative (preferred): room_id + local_tile
 ##      - local_tile is relative to room's top-left corner (0,0)
-##      - Example: {"room_id": "entrance_conservatory", "local_tile": Vector2i(5, 3)}
+##      - Example: {"room_id": "entrance", "local_tile": Vector2i(5, 3)}
 ##   2. Global (legacy): room_position as world coordinates
 ##      - Example: {"room_position": Vector2(1600, 960)}
 
@@ -212,7 +212,7 @@ static func room_center(room_id: String) -> Dictionary:
 	"""Helper to create payload for moving to room center
 	
 	Usage in CutsceneStep parameters:
-		NPCCutsceneComponent.room_center("entrance_conservatory")
+		NPCCutsceneComponent.room_center("entrance")
 	"""
 	var room = EstateMap.get_room(room_id)
 	if not room:
@@ -229,7 +229,7 @@ static func room_position(room_id: String, local_x: int, local_y: int) -> Dictio
 	"""Helper to create room-relative position payload
 	
 	Usage in CutsceneStep parameters:
-		NPCCutsceneComponent.room_position("entrance_conservatory", 5, 3)
+		NPCCutsceneComponent.room_position("entrance", 5, 3)
 	"""
 	return {
 		"room_id": room_id,

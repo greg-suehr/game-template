@@ -128,6 +128,8 @@ func reset_zoom():
 
 func fit_to_map():
 	"""Calculate zoom to fit entire tilemap in view"""
+	# The map instance is replaced on transfers, so re-resolve it
+	tilemap = get_tree().get_first_node_in_group("tilemap")
 	if not tilemap or not camera:
 		reset_zoom()
 		return

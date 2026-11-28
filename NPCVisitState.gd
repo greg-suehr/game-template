@@ -32,7 +32,7 @@ var interacted_today: Array[String] = []
 class NPCVisit:
 	var npc_id: String = ""
 	var visit_type: VisitType = VisitType.TRANSIENT
-	var spawn_room: String = "entrance_conservatory"
+	var spawn_room: String = "entrance"
 	var spawn_position: Vector2 = Vector2.ZERO
 	var roam_bounds: Rect2i = Rect2i()
 	var trigger_reason: String = ""  # quest_id, tier_unlock, etc.
@@ -72,7 +72,7 @@ func schedule_visit(npc_id: String, visit_type: VisitType, reason: String = "") 
 	visit.trigger_reason = reason
 	visit.day_spawned = GameManager.current_day if GameManager else 0
 	
-	# Set spawn location (default: entrance_conservatory)
+	# Set spawn location
 	var rel = RelationshipState.get_relationship(npc_id)
 	if rel and rel.visit_location != "":
 		visit.spawn_room = rel.visit_location
@@ -277,7 +277,7 @@ func deserialize(data: Dictionary):
 	for npc_id in visits_data:
 		var vd = visits_data[npc_id]
 		var visit = NPCVisit.new(npc_id, vd.get("visit_type", VisitType.TRANSIENT))
-		visit.spawn_room = vd.get("spawn_room", "entrance_conservatory")
+		visit.spawn_room = vd.get("spawn_room", "entrance")
 		visit.trigger_reason = vd.get("trigger_reason", "")
 		visit.has_interacted = vd.get("has_interacted", false)
 		visit.day_spawned = vd.get("day_spawned", 0)

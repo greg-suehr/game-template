@@ -66,7 +66,7 @@ func _ready():
 
 func _render_initial_rooms():
 	"""Render the starting rooms that should always be visible"""
-	var starting_rooms = ["entrance_conservatory", "librarians_quarters"]
+	var starting_rooms = ["entrance", "room_2"]
 	for room_id in starting_rooms:
 		_ensure_room_rendered(room_id)
 		_show_room_entities(room_id)

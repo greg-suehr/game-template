@@ -6,7 +6,11 @@ extends Node
 ## Spawns NPCs in designated rooms with roaming behavior
 
 # @onready var tilemap = get_parent().get_node("EstateTileMap")
-@onready var tilemap = get_tree().get_first_node_in_group("tilemap")
+## Always resolve the currently loaded map (Palace_Map root, group "tilemap").
+## Not cached: the map instance is freed and replaced when the player changes maps.
+var tilemap:
+	get:
+		return get_tree().get_first_node_in_group("tilemap")
 @onready var signals: SignalBus = Signals
 
 # ============================================================================
@@ -17,7 +21,7 @@ extends Node
 @export var npc_scenes: Dictionary = {}
 
 ## Default spawn room (can be overridden per NPC)
-@export var default_spawn_room: String = "entrance_conservatory"
+@export var default_spawn_room: String = "entrance"
 
 ## Roaming configuration
 const ROAM_INTERVAL_MIN: float = 3.0
@@ -69,6 +73,7 @@ func _setup_signal_subscriptions():
 	Signals.subscribe("npc.visit.requested", _on_visit_requested, self)
 	Signals.subscribe("npc.despawn.requested", _on_despawn_requested, self)
 	Signals.subscribe("dialogue.completed", _on_dialogue_completed, self)
+	Signals.subscribe("map.changed", _on_map_changed, self)
 
 func _register_npc_scenes():
 	"""Register NPC scene paths from RelationshipState"""
@@ -109,6 +114,11 @@ func spawn_npc(npc_id: String, visit: NPCVisitState.NPCVisit = null) -> Node:
 		push_warning("NPCSpawner: Cannot spawn %s - room '%s' not available" % [npc_id, spawn_room_id])
 		return null
 	
+	# One map is loaded at a time: NPCs for other rooms spawn when their map loads
+	# (see _on_map_changed)
+	if not _is_room_loaded(spawn_room_id):
+		return null
+	
 	# Create NPC instance
 	var npc_node = _create_npc_instance(npc_id, rel)
 	
@@ -119,6 +129,7 @@ func spawn_npc(npc_id: String, visit: NPCVisitState.NPCVisit = null) -> Node:
 	var spawn_pos = _get_spawn_position(spawn_room)
 	
 	npc_node.position = spawn_pos
+	npc_node.set_meta("room_id", spawn_room_id)
 	
 	# Store roam bounds
 	if visit:
@@ -160,6 +171,7 @@ func spawn_cutscene_npc(npc_id: String, visit: NPCVisitState.NPCVisit, persist: 
 		return null
 	
 	npc_node.position = visit.spawn_position
+	npc_node.set_meta("room_id", visit.spawn_room)
 	
 	get_parent().add_child(npc_node)
 	
@@ -367,7 +379,7 @@ func _create_placeholder_sprite(npc_name: String) -> Node2D:
 
 func _get_spawn_position(room: Room) -> Vector2:
 	"""Get a spawn position within a room"""
-	if not tilemap:
+	if not tilemap or room == null:
 		return Vector2.ZERO
 	
 	var rect = room.tile_rect
@@ -375,7 +387,7 @@ func _get_spawn_position(room: Room) -> Vector2:
 	var spawn_x = randi_range(rect.position.x + 3, rect.position.x + rect.size.x - 4)
 	var spawn_y = randi_range(rect.position.y + 3, rect.position.y + rect.size.y - 4)
 	
-	return tilemap.map_to_local(Vector2i(spawn_x, spawn_y))
+	return _snap_to_navigation(tilemap.map_to_local(Vector2i(spawn_x, spawn_y)))
 
 # ============================================================================
 # DESPAWNING
@@ -480,13 +492,17 @@ func _get_random_roam_position(room: Room) -> Vector2:
 	var random_x = randi_range(rect.position.x + 2, rect.position.x + rect.size.x - 3)
 	var random_y = randi_range(rect.position.y + 2, rect.position.y + rect.size.y - 3)
 	
-	return tilemap.map_to_local(Vector2i(random_x, random_y))
+	return _snap_to_navigation(tilemap.map_to_local(Vector2i(random_x, random_y)))
 
 func _process(_delta: float):
 	"""Update roaming NPC movement and animations"""
 	for npc_id in spawned_npcs.keys():
 		var npc_node = spawned_npcs[npc_id]
 		if not is_instance_valid(npc_node):
+			continue
+		
+		# Skip NPCs hidden because their room is not the loaded map
+		if npc_node is CanvasItem and not npc_node.visible:
 			continue
 		
 		# Skip if NPC is in a cutscene - let NPCCutsceneComponent handle movement
@@ -638,7 +654,7 @@ func _on_spawn_requested(payload: Dictionary):
 	if payload.has("spawn_room_id") and payload.has("local_tile"):
 		spawn_position = _resolve_room_position(spawn_room_id, local_tile)
 	else:
-		spawn_position = _get_spawn_position(spawn_room_id)
+		spawn_position = _get_spawn_position(EstateMap.get_room(spawn_room_id))
 		
 	var visit = NPCVisitState.NPCVisit.new()
 	visit.npc_id = npc_id
@@ -716,25 +732,63 @@ func _resolve_room_position(room_id: String, local_tile: Vector2i) -> Vector2:
 	"""Convert room-relative tile coordinates to world position"""
 	var room = EstateMap.get_room(room_id)
 	
-	# TODO:  E 0:00:05:887   _resolve_room_position: Invalid access to property or key 'tile_rect' on a base object of type 'Nil'.
-	# <GDScript Source>NPCSpawner.gd:719 @ _resolve_room_position()
-	# <Stack Trace> NPCSpawner.gd:719 @ _resolve_room_position()
-	#            NPCSpawner.gd:639 @ _on_spawn_requested()
-	#			CutsceneController.gd:61 @ _execute_next_step()
-	#			CutsceneController.gd:41 @ play_cutscene()
-	#			GameManager.gd:111 @ _start_tutorial()
-
-	var global_tile = Vector2i(
-		room.tile_rect.position.x + local_tile.x,
-		room.tile_rect.position.y + local_tile.y
-	)
+	if room == null:
+		# Say exactly which id failed, then fall back to the loaded map's room
+		push_error("NPCSpawner: unknown room_id '%s' (EstateMap has: %s). Falling back to the loaded map's room." % [room_id, EstateMap.rooms.keys()])
+		if tilemap and tilemap.has_method("get_room"):
+			room = tilemap.get_room()
 	
-	# Use tilemap if available
-	if tilemap and tilemap is TileMap:
-		return tilemap.map_to_local(global_tile)
+	var origin_tile := Vector2i.ZERO
+	if room != null:
+		origin_tile = room.tile_rect.position
 	
-	# Fallback
+	var global_tile = origin_tile + local_tile
 	return Vector2(
 		global_tile.x * TILE_SIZE + TILE_SIZE / 2.0,
 		global_tile.y * TILE_SIZE + TILE_SIZE / 2.0
 	)
+
+# ============================================================================
+# MAP / ROOM AWARENESS
+# ============================================================================
+
+func _is_room_loaded(room_id: String) -> bool:
+	"""True if room_id is the room of the currently loaded Palace map"""
+	var map = tilemap
+	if map and "room_id" in map:
+		return map.room_id == room_id
+	return true  # No Palace_Map in the scene: legacy behaviour
+
+func _snap_to_navigation(pos: Vector2) -> Vector2:
+	"""Snap a position onto the baked navigation mesh, if one exists yet"""
+	var nav_map: RID = get_viewport().world_2d.navigation_map
+	if NavigationServer2D.map_get_iteration_id(nav_map) == 0:
+		return pos
+	if NavigationServer2D.map_get_regions(nav_map).is_empty():
+		return pos
+	var snapped_pos: Vector2 = NavigationServer2D.map_get_closest_point(nav_map, pos)
+	# An empty/unbaked mesh can answer (0,0); ignore implausible jumps
+	if snapped_pos.distance_to(pos) > TILE_SIZE * 8:
+		return pos
+	return snapped_pos
+
+func _on_map_changed(payload: Dictionary):
+	"""A different map was loaded: swap which NPCs are present"""
+	var room_id: String = payload.get("room_id", "")
+	
+	for npc_id in spawned_npcs.keys():
+		var npc_node = spawned_npcs[npc_id]
+		if not is_instance_valid(npc_node):
+			continue
+		var in_room: bool = npc_node.get_meta("room_id", "") == room_id
+		
+		if npc_node.get_meta("persist", false):
+			# Persistent (e.g. cutscene) NPCs stay alive but are only active in their own room
+			npc_node.visible = in_room
+			npc_node.process_mode = Node.PROCESS_MODE_INHERIT if in_room else Node.PROCESS_MODE_DISABLED
+		elif not in_room:
+			despawn_npc(npc_id)
+	
+	# Spawn today's visitors that belong to the newly loaded room
+	for visit in NPCVisitState.get_all_active_visits():
+		spawn_npc(visit.npc_id, visit)

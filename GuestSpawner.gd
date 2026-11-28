@@ -87,7 +87,7 @@ func process_spawn_queue():
 
 func spawn_guest_of_type(guest_type: int):
 	"""Spawn a guest of the specified type"""
-	var entrance = EstateMap.get_room("entrance_conservatory")
+	var entrance = EstateMap.get_room("entrance")
 	if not entrance or not entrance.is_unlocked:
 		return
 	

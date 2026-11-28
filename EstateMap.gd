@@ -30,14 +30,14 @@ func initialize_estate_map():
 	organize_rooms_by_wing()
 	
 	# Starting rooms are already unlocked and cleared
-	var entrance = get_room("entrance_conservatory")
+	var entrance = get_room("entrance")
 	if entrance:
 		entrance.is_unlocked = true
 		entrance.is_cleared = true
 		unlocked_rooms.append(entrance)
 		cleared_rooms.append(entrance)
 	
-	var quarters = get_room("librarians_quarters")
+	var quarters = get_room("room_2")
 	if quarters:
 		quarters.is_unlocked = true
 		quarters.is_cleared = true
