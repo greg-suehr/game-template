@@ -1,0 +1,96 @@
+[gd_resource type="Resource" script_class="ResourceDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Resources/Relationships/RelationshipDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+npc_id = "dr_chen"
+npc_name = "Dr. Chen"
+npc_description = "A meticulous research scholar who sees the potential for this estate to become a world-class institution. Values excellence and proper curation."
+npc_role = "Researcher"
+portrait_path = "res://assets/portraits/dr_chen.png"
+
+current_affinity = 0
+
+tier_thresholds = [0, 20, 40, 60, 80]
+
+can_gift = true
+preferred_gifts = [
+  "item_rare_book",
+  "item_research_tool",
+  "item_preservation_supplies"
+]
+disliked_gifts = [
+  "item_mass_market_book",
+  "item_novelty_item"
+]
+
+visit_frequency = 7
+visit_location = "entrance_conservatory"
+
+dialogue_cooldown_days = 2
+
+tier_unlocks = {
+  1: [
+    "dialogue:chen_vision",
+    "dialogue:chen_research_interest",
+    "quest:catalog_organization"
+  ],
+  2: [
+    "dialogue:chen_scholarship",
+    "dialogue:chen_benefactor_connection",
+    "quest:lost_collection"
+  ],
+  3: [
+    "dialogue:chen_respect",
+    "dialogue:chen_philosophy",
+    "feature:chen_authentication"
+  ],
+  4: [
+    "dialogue:chen_partnership",
+    "dialogue:chen_legacy",
+    "feature:chen_academic_network"
+  ]
+}
+
+affinity_per_dialogue = 2
+affinity_per_gift = 5
+affinity_per_preferred_gift = 15
+affinity_per_quest_complete = 15
+affinity_decay_per_week = 0
+
+quest_affinity_modifiers = {
+  "lost_collection": 30,
+  "rare_book_acquisition": 20,
+  "prestigious_institution_choice": 50
+}
+
+personality_traits = ["meticulous", "scholarly", "reserved", "principled", "discerning"]
+values = ["excellence", "preservation", "scholarship", "authenticity", "standards"]
+
+preferred_genres = [1, 2, 5, 8]
+preferred_strategy = "prestige"
+
+satisfaction_modifiers = {
+  "funds": 0.8,
+  "daily_visitors": 0.5,
+  "prestige": 3.0,
+  "book_count": 1.0,
+  "rare_book_count": 2.5,
+  "collection_quality": 2.0
+}
+
+greeting_dialogues = [
+  "chen_greeting_formal",
+  "chen_greeting_professional",
+  "chen_greeting_cordial",
+  "chen_greeting_collegial"
+]
+
+tier_dialogues = {
+  0: ["chen_intro_formal", "chen_intro_reserved"],
+  1: ["chen_vision", "chen_research_interest"],
+  2: ["chen_scholarship", "chen_benefactor_connection"],
+  3: ["chen_respect", "chen_philosophy"],
+  4: ["chen_partnership", "chen_legacy"]
+}

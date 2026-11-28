@@ -1,0 +1,138 @@
+[gd_resource type="Resource" script_class="DialogueDefinition" load_steps=2 format=3 uid="uid://template_dialogue"]
+
+[ext_resource type="Script" path="res://Resources/Dialogue/DialogueDefinition.gd" id="1_dialogue"]
+
+[resource]
+script = ExtResource("1_dialogue")
+dialogue_id = "template_dialogue"
+lines = {
+"start": {
+"speaker_name": "Narrator",
+"portrait_path": "res://assets/portraits/narrator.png",
+"text": "Hello! This is a template project.",
+"next_id": "line_2",
+"choices": [],
+"triggers": []
+},
+"line_2": {
+"speaker_name": "Narrator",
+"portrait_path": "res://assets/portraits/narrator.png",
+"text": "I meant to write a series of instructions here for what you shold do when setting up your new game project."
+"next_id": "line_3",
+"choices": [],
+"triggers": []
+},
+"line_3": {
+"speaker_name": "Narrator",
+"portrait_path": "res://assets/portraits/narrator.png",
+"text": "Oh well.",
+"next_id": "line_4",
+"choices": [],
+"triggers": []
+},
+"line_4": {
+"speaker_name": "Narrator",
+"portrait_path": "res://assets/portraits/narrator.png",
+"text": "So, what do you think?",
+"next_id": "line_5",
+"choices": [],
+"triggers": []
+},
+"line_5": {
+"speaker_name": "Narrator",
+"portrait_path": "res://assets/portraits/narrator.png",
+"text": "Think you can take it?",
+"next_id": "line_6",
+"choices": [],
+"triggers": []
+},
+"line_6": {
+"speaker_name": "Narrator",
+"portrait_path": "res://assets/portraits/narrator.png",
+"text": "Think you can make it?",
+"next_id": "choice",
+"choices": [],
+"triggers": []
+},
+"choice": {
+"speaker_name": "Narrator",
+"portrait_path": "",
+"text": "How do you respond to this provacative series of questions?",
+"next_id": "",
+"choices": [
+{
+"text": "I want to build a world-class narrative rpg.",
+"next_id": "agree_strong",
+"requirements": {},
+"triggers": ["relationship.narrator.affinity_gain_10"]
+},
+{
+"text": "Scholarship and preservation are important.",
+"next_id": "agree_moderate",
+"requirements": {},
+"triggers": ["relationship.narrator.affinity_gain_5"]
+},
+{
+"text": "I need to balance my hobbies more.",
+"next_id": "neutral",
+"requirements": {},
+"triggers": []
+},
+{
+"text": "Knowledge should be accessible to all.",
+"next_id": "disagree",
+"requirements": {},
+"triggers": ["relationship.narrator.affinity_loss_5"]
+}
+],
+"triggers": []
+},
+"agree_strong": {
+"speaker_name": "Narrator",
+"portrait_path": "res://assets/portraits/narrator.png",
+"text": "Excellent. Then you understand what's at stake here. Together, we could build something truly extraordinary.",
+"next_id": "closing",
+"choices": [],
+"triggers": []
+},
+"agree_moderate": {
+"speaker_name": "Narrator",
+"portrait_path": "res://assets/portraits/narrator.png",
+"text": "I'm pleased to hear it. So what are you going to do about it? Think on that, bsuter.",
+"next_id": "closing",
+"choices": [],
+"triggers": []
+},
+"neutral": {
+"speaker_name": "Narrator",
+"portrait_path": "res://assets/portraits/narrator.png",
+"text": "I understand the pressures you're under. I simply ask that when you make decisions, you remember what makes you valuable isn't quantity, but quality.",
+"next_id": "closing",
+"choices": [],
+"triggers": []
+},
+"disagree": {
+"speaker_name": "Narrator",
+"portrait_path": "res://assets/portraits/narrator.png",
+"text": "I see. Then I fear we have very different understandings of what a life should be. I've seen it happen before. I hope you'll reconsider.",
+"next_id": "closing_cold",
+"choices": [],
+"triggers": []
+},
+"closing": {
+"speaker_name": "Narrator",
+"portrait_path": "res://assets/portraits/narrator.png",
+"text": "Goodbye. And good luck.",
+"next_id": "end",
+"choices": [],
+"triggers": ["quest.template.narrator_complete"]
+},
+"closing_cold": {
+"speaker_name": "Narrator",
+"portrait_path": "res://assets/portraits/narrator.png",
+"text": "I won't take up more of your time.",
+"next_id": "end",
+"choices": [],
+"triggers": ["quest.template.narrator_complete"]
+}
+}

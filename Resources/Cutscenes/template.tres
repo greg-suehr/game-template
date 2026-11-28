@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="Cutscene" load_steps=6 format=3 uid="uid://de13lhdqjdva5"]
+
+[ext_resource type="Script" uid="uid://djldi78tqqe2e" path="res://Cutscene.gd" id="1_tkoa1"]
+[ext_resource type="Script" uid="uid://cjw031abx2u57" path="res://CutsceneStep.gd" id="2_agv8i"]
+
+[sub_resource type="Resource" id="Resource_tkoa1"]
+script = ExtResource("2_agv8i")
+step_type = 5
+wait_for_completion = false
+parameters = {
+"payload": {
+"local_tile": Vector2i(12, 12),
+"npc_id": "player",
+"persist": true,
+"spawn_room_id": "entrance_conservatory"
+},
+"signal_name": "npc.spawn.requested"
+}
+metadata/_custom_type_script = "uid://cjw031abx2u57"
+
+[sub_resource type="Resource" id="Resource_agv8i"]
+script = ExtResource("2_agv8i")
+parameters = {
+"actor_id": "player",
+"local_tile": Vector2i(12, 6),
+"room_id": "entrance_conservatory",
+}
+metadata/_custom_type_script = "uid://cjw031abx2u57"
+
+[sub_resource type="Resource" id="Resource_qw6tk"]
+script = ExtResource("2_agv8i")
+step_type = 2
+parameters = {
+"dialogue_id": "template",
+}
+metadata/_custom_type_script = "uid://cjw031abx2u57"
+
+[resource]
+script = ExtResource("1_tkoa1")
+cutscene_id = "template"
+steps = Array[ExtResource("2_agv8i")]([SubResource("Resource_tkoa1"), SubResource("Resource_agv8i"), SubResource("Resource_qw6tk")])
+metadata/_custom_type_script = "uid://djldi78tqqe2e"

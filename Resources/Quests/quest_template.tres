@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="QuestDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Resources/Quests/QuestDefinition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+quest_id = ""
+display_name = ""
+description = ""
+quest_type = 0 
+can_fail = false
+expires_after_days = -1
+
+required_day = 0
+required_quests = []
+required_relationship_level = {"": 10}
+
+objectives = [
+    {
+        "objective_id": "",
+        "description": "",
+        "objective_type": "",
+        "target_value": 0,
+        "track_signal": "",
+    },
+    {
+        "objective_id": "",
+        "description": "",
+        "objective_type": "", 
+        "target_value": 0,
+        "track_signal": "",
+    }
+]
+
+reward_funds = 0
+reward_prestige = 0
+relationship_changes = {"": 15}
+
+start_dialogue_id = "" 
+completion_dialogue_id = ""
+
+quest_giver_npc = ""
+show_in_journal = true

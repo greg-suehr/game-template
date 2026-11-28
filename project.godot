@@ -1,0 +1,76 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Winds of Change"
+run/main_scene="res://TitleScreen.tscn"
+config/features=PackedStringArray("4.5", "Forward Plus")
+run/max_fps=60
+config/icon="res://icon.svg"
+
+[autoload]
+
+DebugConfig="*res://DebugConfig.gd"
+Signals="*res://SignalBus.gd"
+GameManager="*res://GameManager.gd"
+EstateMap="*res://EstateMap.gd"
+InventoryState="*res://InventoryState.gd"
+InventorySystem="*res://InventorySystem.gd"
+UIConfig="*res://UIConfig.gd"
+RelationshipState="*res://RelationshipState.gd"
+RelationshipSystem="*res://RelationshipSystem.gd"
+QuestState="*res://QuestState.gd"
+QuestSystem="*res://QuestSystem.gd"
+DialogueManager="*res://DialogueManager.gd"
+NPCVisitState="*res://NPCVisitState.gd"
+NPCVisitScheduler="*res://NPCVisitScheduler.gd"
+SaveManager="*res://SaveManager.gd"
+RoomStreamingManager="*res://RoomStreamingManager.gd"
+DoorRegistry="*res://DoorRegistry.gd"
+CutsceneController="*res://CutsceneController.gd"
+PerfMon="*res://PerformanceMonitor.gd"
+MemMon="*res://MemoryMonitor.gd"
+
+[display]
+
+window/stretch/mode="viewport"
+window/stretch/scale_mode="integer"
+
+[input]
+
+toggle_admin={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":0,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
+]
+}
+interact={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":69,"key_label":0,"unicode":101,"location":0,"echo":false,"script":null)
+]
+}
+dev_skip={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":92,"key_label":0,"unicode":92,"location":0,"echo":false,"script":null)
+]
+}
+
+[layer_names]
+
+2d_render/layer_1="walls"
+2d_render/layer_2="guests"
+2d_render/layer_3="staff"
+2d_render/layer_4="ghosts"
+2d_render/layer_8="player"
+2d_render/layer_9="books"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0

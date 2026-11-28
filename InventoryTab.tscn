@@ -1,0 +1,122 @@
+[gd_scene load_steps=2 format=3 uid="uid://cpkmt33kohbad"]
+
+[ext_resource type="Script" uid="uid://btg23n3m0f8vu" path="res://InventoryTab.gd" id="1"]
+
+[node name="Inventory" type="MarginContainer"]
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+script = ExtResource("1")
+metadata/_tab_index = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopBar" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 20
+
+[node name="InventoryStats" type="HBoxContainer" parent="VBoxContainer/TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 20
+
+[node name="CategoryBar" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Label" type="Label" parent="VBoxContainer/CategoryBar"]
+layout_mode = 2
+text = "Filter:"
+vertical_alignment = 1
+
+[node name="ButtonContainer" type="FlowContainer" parent="VBoxContainer/CategoryBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="FilterBar" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="SearchBox" type="LineEdit" parent="VBoxContainer/FilterBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Search inventory..."
+
+[node name="SortDropdown" type="OptionButton" parent="VBoxContainer/FilterBar"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ItemGrid" type="GridContainer" parent="VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 4
+
+[node name="ItemDetailPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="ItemDetailPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="ItemDetailPanel/VBox"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ItemName" type="Label" parent="ItemDetailPanel/VBox"]
+layout_mode = 2
+text = "Item Name"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="QuantityContainer" type="HBoxContainer" parent="ItemDetailPanel/VBox"]
+layout_mode = 2
+
+[node name="QuantityLabel" type="Label" parent="ItemDetailPanel/VBox/QuantityContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Quantity: 1"
+horizontal_alignment = 1
+
+[node name="Description" type="RichTextLabel" parent="ItemDetailPanel/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Item description goes here."
+fit_content = true
+scroll_active = false
+
+[node name="StatsContainer" type="VBoxContainer" parent="ItemDetailPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Separator" type="HSeparator" parent="ItemDetailPanel/VBox"]
+layout_mode = 2
+
+[node name="ActionButtons" type="HBoxContainer" parent="ItemDetailPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+alignment = 1

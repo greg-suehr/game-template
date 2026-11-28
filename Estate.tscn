@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cmbawgcfue5rd"]
+
+[ext_resource type="Script" uid="uid://ce63h3xcwxpkg" path="res://EstateMap.gd" id="1_6m32j"]
+
+[node name="EstateTilemap" type="Node2D"]
+script = ExtResource("1_6m32j")
